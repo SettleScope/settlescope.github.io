@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettleScope — See exactly what Etsy took from your sales, and why</title>
+<meta name="description" content="Free manual Etsy fee report for shops in mandatory Offsite Ads. Line-by-line recalculation from your own statement files.">
+<!-- BEFORE PUBLISHING: replace CONTACT_EMAIL below, connect the form to your form service, and remove this comment. -->
+<style>
+  :root{--ink:#17202a;--muted:#5b6b7a;--line:#e3e9ee;--accent:#0f766e;--accent-soft:#e6f4f1;--warn:#b45309;--bg:#fbfcfd;--card:#fff}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo span{color:var(--accent)}
+  .pill{font-size:13px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero{padding:44px 0 28px;max-width:760px}
+  h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+  .sub{font-size:19px;color:var(--muted);margin:0 0 26px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px}
+  .cta-note{font-size:14px;color:var(--muted);margin-top:10px}
+  section{padding:30px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+  .num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+  .sample{background:#0e1b24;color:#e8f0f2;border-radius:16px;padding:26px}
+  .sample .label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#8fb8b2;font-weight:700}
+  .sample table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+  .sample td,.sample th{padding:9px 6px;border-bottom:1px solid #22333e;text-align:left}
+  .sample td:last-child,.sample th:last-child{text-align:right}
+  .flag{color:#fbbf24;font-weight:700}.ok{color:#5eead4}
+  .honest{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:20px}
+  form{display:grid;gap:14px;max-width:640px}
+  label{font-weight:600;font-size:15px;display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;width:100%}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:14px}
+  .check input{width:auto;margin-top:3px}
+  button{background:var(--accent);color:#fff;border:0;font:inherit;font-weight:700;padding:14px 26px;border-radius:10px;cursor:pointer;justify-self:start}
+  details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{padding:28px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  ul.tight{margin:0;padding-left:20px;color:var(--muted)}ul.tight li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">Settle<span>Scope</span></div><div class="pill">Free manual review · limited slots</div></header>
+
+  <div class="hero">
+    <h1>See exactly what Etsy took from your sales — and why.</h1>
+    <p class="sub">Send us one month of your Etsy statement files and we'll send back a free, line-by-line fee report: what each fee was, whether it matches Etsy's published rates, and which charges most sellers never see coming. Built for shops in mandatory Offsite Ads.</p>
+    <a class="cta" href="#apply">Apply for a free report</a>
+    <div class="cta-note">2-minute application · report in 3–5 business days · no call required</div>
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="grid">
+      <div class="card"><h3>Your effective fee rate</h3><p>Total Etsy fees as a percentage of your sales for the month — with and without Offsite Ads, so you can see the real cost of the channel.</p></div>
+      <div class="card"><h3>Offsite Ads breakdown</h3><p>How many orders were attributed, whether the 12% or 15% rate was applied, whether the $100 per-order cap kicked in, and what share of revenue it took.</p></div>
+      <div class="card"><h3>Fee-by-fee recalculation</h3><p>Listing, transaction, payment processing, regulatory, currency conversion and VAT-on-fees lines — each recomputed from Etsy's published rules for your bank country and compared with what you were charged.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three kinds of difference, kept separate</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Possible errors</h3><p>Amounts that don't match the published rate for your country and order type. These are the only ones worth disputing — we flag them with the order reference so you can check.</p></div>
+      <div class="card"><h3>2. Correct but easy to miss</h3><p>Fees charged exactly as policy says, but on bases many sellers don't expect: transaction fee on shipping, processing fee on sales tax, conversion fees, VAT on fees.</p></div>
+      <div class="card"><h3>3. Timing differences</h3><p>Refunds, pending balances and deposit schedules that make a payout look smaller without anything being wrong.</p></div>
+    </div>
+    <p class="honest" style="margin-top:16px"><strong>Honest note:</strong> we don't promise to recover money. Most differences we expect to find are category 2 — correct charges that are hard to see. If we find category 1 items, we show you the math so you can decide whether to dispute them.</p>
+  </section>
+
+  <section>
+    <h2>What a report looks like</h2>
+    <div class="sample">
+      <div class="label">Sample excerpt · illustrative numbers</div>
+      <table>
+        <tr><th>Check</th><th>Result</th></tr>
+        <tr><td>Effective fee rate (all-in)</td><td>14.4% of sales</td></tr>
+        <tr><td>Effective fee rate without Offsite Ads</td><td>11.1% of sales</td></tr>
+        <tr><td>Offsite Ads attributed orders</td><td>9 orders · 12% rate · cap applied once</td></tr>
+        <tr><td>Transaction fee on shipping</td><td class="ok">Correct — $71.20, easy to miss</td></tr>
+        <tr><td>Processing fee vs published rate</td><td class="flag">3 orders differ by $6.84 total — worth checking</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Apply in 2 minutes</h3><p>Tell us your shop's country, rough monthly sales, and whether you're in mandatory Offsite Ads. We reply within 2 business days if we have a slot — we're reviewing a small number of shops by hand.</p></div>
+      <div class="card"><div class="num">2</div><h3>Send two CSV files</h3><p>Your Monthly Statement CSV and Orders CSV for one recent month. Our guide shows how to download them and which columns to delete first — buyer names, addresses and emails never need to leave your computer.</p></div>
+      <div class="card"><div class="num">3</div><h3>Get your report</h3><p>A plain-English report in 3–5 business days, with a short list of next actions. No obligation to buy anything.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your files stay yours</h2>
+    <ul class="tight">
+      <li><strong>Anonymize first.</strong> The guide lists the columns to remove. We only need amounts, dates, fee types and order references.</li>
+      <li><strong>Used only for your report.</strong> Never sold, shared, or used to train anything.</li>
+      <li><strong>Deleted after delivery.</strong> Within 7 days of sending your report, confirmed by email. Ask anytime and we'll delete them sooner.</li>
+      <li><strong>Not affiliated with Etsy.</strong> SettleScope is an independent service. Etsy is a trademark of Etsy, Inc.</li>
+    </ul>
+  </section>
+
+  <section id="apply">
+    <h2>Apply for a free report</h2>
+    <p style="color:var(--muted);max-width:640px">Best fit: shops that have made $10,000+ in a 365-day period (mandatory Offsite Ads), especially if you also sell on Shopify or another channel. Under the threshold? You're welcome to apply — mandatory-Offsite-Ads shops get priority while slots are limited.</p>
+    <!-- Connect this form to your form service (e.g. Tally / Formspree) before publishing. -->
+    <form action="#" method="post">
+      <label>Email address (for your report)<input type="email" name="email" required></label>
+      <label>Shop country / bank account country<input type="text" name="country" placeholder="e.g. United States" required></label>
+      <label>Listing currency<input type="text" name="currency" placeholder="e.g. USD, GBP, EUR"></label>
+      <label>Rough Etsy sales in the last 365 days
+        <select name="sales"><option>Under $10k</option><option>$10k–$50k</option><option>$50k–$200k</option><option>Over $200k</option></select></label>
+      <label>Are you in mandatory Offsite Ads?
+        <select name="offsite_ads"><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+      <label>Do you also sell on Shopify or another channel? (optional)<input type="text" name="other_channels"></label>
+      <label>Which month will you send files for?<input type="text" name="month" placeholder="Most recent complete month preferred"></label>
+      <label>What made you apply? (optional)<textarea name="reason" rows="3" placeholder="e.g. deposits look low, Offsite Ads ate my margin"></textarea></label>
+      <label class="check"><input type="checkbox" required><span>I understand this is a free manual review, my files will be deleted within 7 days of the report, and there is no guarantee of finding errors or recovering money.</span></label>
+      <button type="submit">Apply for my free report</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is it really free? What's the catch?</summary><p>Yes. We're validating whether sellers want this as an ongoing monthly service before building software for it. A small number of shops get a free manual report; afterwards we may ask if you'd pay for a monthly version. Saying no is completely fine, and your report is yours either way.</p></details>
+    <details><summary>Will you find money Etsy owes me?</summary><p>Maybe, but don't count on it. Most gaps come from correct charges on unexpected bases — shipping, sales tax, currency conversion, VAT on fees — plus Offsite Ads attribution. Genuine rate errors appear to be uncommon. The report separates these so you can see which is which, with the math shown.</p></details>
+    <details><summary>Can you tell me if an Offsite Ads charge was fair?</summary><p>We can verify the rate (12% vs 15%), the base it was charged on, and the $100 cap. We cannot verify the attribution itself — whether that buyer really clicked an ad within 30 days — because Etsy doesn't give sellers click-level data. Anyone who claims they can check that from your files is guessing.</p></details>
+    <details><summary>What files do you need, and is my data safe?</summary><p>Two CSVs for one month: your Monthly Statement and your Orders file. The guide shows how to delete buyer names, addresses and emails before sending. We use the files only for your report and delete them within 7 days of delivery, with a confirmation email.</p></details>
+    <details><summary>I'm not in the US. Does this still work?</summary><p>Yes, and it often matters more. Payment processing rates, regulatory operating fees, VAT on fees and currency conversion all depend on your bank account country. Tell us your country in the form and we recalculate using your rates, not US rates.</p></details>
+  </section>
+
+  <footer>SettleScope · Independent fee reports for marketplace sellers · Questions: CONTACT_EMAIL<br>Not affiliated with Etsy, Inc.</footer>
+</div>
+</body>
+</html>
