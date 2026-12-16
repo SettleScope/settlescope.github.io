@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee Calculator — What You'll Actually Keep After Fees | SettleScope</title>
+<meta name="description" content="Free Etsy fee calculator: transaction fee, payment processing by country, Offsite Ads (12%/15% with the $100 cap), regulatory fee and currency conversion — see your real payout and effective fee rate.">
+<link rel="canonical" href="https://settlescope.github.io/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etsy Fee Calculator — What You'll Actually Keep After Fees">
+<meta property="og:description" content="Item price in, real payout out. Every Etsy fee line explained: transaction, processing, Offsite Ads, regulatory, conversion, listing.">
+<meta property="og:url" content="https://settlescope.github.io/calculator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How much does Etsy take from a sale in total?","acceptedAnswer":{"@type":"Answer","text":"For a US seller with no Offsite Ads, roughly 9.5% plus $0.45 per order: a 6.5% transaction fee, 3% + $0.25 payment processing, and a $0.20 listing fee. With mandatory Offsite Ads at 12%, the all-in rate on an attributed order is usually 21–23%."}},
+    {"@type":"Question","name":"Does Etsy charge the 6.5% transaction fee on shipping?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 6.5% transaction fee applies to the item price plus the shipping you charge the buyer plus gift wrap. Payment processing goes further and applies to the full amount the buyer paid, including sales tax Etsy collected."}},
+    {"@type":"Question","name":"How does the Offsite Ads fee work?","acceptedAnswer":{"@type":"Answer","text":"If a buyer clicks an Etsy ad for your listing and buys within 30 days, Etsy charges 15% of the order total (item + shipping + gift wrap), or 12% if your shop has made $10,000 or more in a 365-day period, in which case participation is mandatory. The fee is capped at $100 per order."}},
+    {"@type":"Question","name":"Why is my Etsy payout lower than this calculator says?","acceptedAnswer":{"@type":"Answer","text":"Common reasons: VAT or GST charged on Etsy's own fees in your country, a 2.5% currency conversion fee when your listing currency differs from your bank account currency, Etsy Ads or shipping label costs, refunds, and pending balances that have not been released yet."}},
+    {"@type":"Question","name":"What is the regulatory operating fee on Etsy?","acceptedAnswer":{"@type":"Answer","text":"Sellers in nine countries (including the UK, Canada, France, Spain and Italy) pay an extra percentage on item price + shipping + gift wrap. Rates range from 0.05% in India to 1.97% in Hungary; the UK rate is 0.48% and Canada's is 0.50%."}}
+  ]
+}
+</script>
+<style>
+  :root{--ink:#17202a;--muted:#5b6b7a;--line:#e3e9ee;--accent:#0f766e;--accent-soft:#e6f4f1;--warn:#b45309;--bg:#fbfcfd;--card:#fff}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+  .pill{font-size:13px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;font-weight:600}
+  .hero{padding:36px 0 24px;max-width:760px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+  .sub{font-size:18px;color:var(--muted);margin:0}
+  section{padding:30px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0 0 16px}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:760px){.calc{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  form{display:grid;gap:14px}
+  label{font-weight:600;font-size:15px;display:grid;gap:6px}
+  label .hint{font-weight:400;color:var(--muted);font-size:13px}
+  input,select{font:inherit;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;width:100%}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:14px}
+  .check input{width:auto;margin-top:3px}
+  .result{background:#0e1b24;color:#e8f0f2;border-radius:16px;padding:24px;position:sticky;top:16px}
+  .result .label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#8fb8b2;font-weight:700}
+  .payout{font-size:42px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .rate{color:#8fb8b2;font-size:15px;margin-bottom:8px}
+  .result table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+  .result td{padding:8px 4px;border-bottom:1px solid #22333e}
+  .result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .result tr.total td{font-weight:800;border-bottom:0;border-top:2px solid #2c4553}
+  .result .note{color:#8fb8b2;font-size:13px;margin-top:12px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px}
+  .cta-note{font-size:14px;color:var(--muted);margin-top:10px}
+  .honest{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:20px}
+  details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{padding:28px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="https://settlescope.github.io/">Settle<span>Scope</span></a><div class="pill">Free tool</div></header>
+
+  <div class="hero">
+    <h1>Etsy fee calculator: what you'll actually keep.</h1>
+    <p class="sub">Etsy's headline rate is 6.5%, but that's only one line. Enter an order below and see every fee — transaction, payment processing for your country, Offsite Ads, regulatory, currency conversion and listing — plus your real payout and effective fee rate.</p>
+  </div>
+
+  <section style="border-top:0;padding-top:6px">
+    <div class="calc">
+      <div class="card">
+        <form id="calc-form" autocomplete="off">
+          <div class="row2">
+            <label>Item price (each)
+              <input type="number" id="price" value="100" min="0" step="0.01" inputmode="decimal">
+            </label>
+            <label>Quantity
+              <input type="number" id="qty" value="1" min="1" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="row2">
+            <label>Shipping charged to buyer
+              <input type="number" id="shipping" value="10" min="0" step="0.01" inputmode="decimal">
+            </label>
+            <label>Gift wrap (optional)
+              <input type="number" id="giftwrap" value="0" min="0" step="0.01" inputmode="decimal">
+            </label>
+          </div>
+          <label>Sales tax Etsy collected (optional)
+            <span class="hint">Not your revenue, but payment processing is charged on it. Mostly a US thing.</span>
+            <input type="number" id="tax" value="0" min="0" step="0.01" inputmode="decimal">
+          </label>
+          <label>Your bank account country
+            <span class="hint">Processing and regulatory rates depend on this, not where the buyer is.</span>
+            <select id="country">
+              <option value="US" selected>United States — processing 3% + $0.25</option>
+              <option value="GB">United Kingdom — processing 4% + £0.20, regulatory 0.48%</option>
+              <option value="CA_DOM">Canada, domestic / US order — processing 3% + C$0.25, regulatory 0.50%</option>
+              <option value="CA_INT">Canada, other international order — processing 4% + C$0.25, regulatory 0.50%</option>
+              <option value="AU_DOM">Australia, domestic order — processing 3% + A$0.25</option>
+              <option value="AU_INT">Australia, international order — processing 4% + A$0.25</option>
+              <option value="DE">Germany / most of EU — processing 4% + €0.30</option>
+              <option value="FR">France — processing 4% + €0.30, regulatory 1.14%</option>
+              <option value="ES">Spain — processing 4% + €0.30, regulatory 0.88%</option>
+              <option value="IT">Italy — processing 4% + €0.30, regulatory 0.80%</option>
+              <option value="HU">Hungary — processing 4% + €0.30, regulatory 1.97%</option>
+              <option value="JP">Japan — processing 6.0% + $0.30</option>
+              <option value="KR">South Korea — processing 6.5% + $0.30</option>
+              <option value="IN">India — processing 5% + ₹25, regulatory 0.05%</option>
+              <option value="HK">Hong Kong — processing 4.4% + HK$2</option>
+              <option value="TR">Türkiye — processing 6.5% + ₺14, regulatory 1.67%</option>
+            </select>
+          </label>
+          <label>Offsite Ads on this order
+            <select id="offsite">
+              <option value="0" selected>Not attributed / opted out — no fee</option>
+              <option value="0.15">Attributed at 15% (under $10k / 365 days)</option>
+              <option value="0.12">Attributed at 12% (mandatory, $10k+ / 365 days)</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="conversion"><span>My listing currency differs from my bank account currency (adds Etsy's 2.5% conversion fee)</span></label>
+        </form>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">You keep (before your own costs)</div>
+        <div class="payout" id="payout">—</div>
+        <div class="rate" id="rate">—</div>
+        <table>
+          <tbody id="breakdown"></tbody>
+        </table>
+        <p class="note" id="result-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A calculator estimates one order. Your statement tells the truth.</h2>
+    <p style="color:var(--muted);max-width:680px">This page uses Etsy's published rates. Your actual month can differ: VAT on Etsy's fees, conversion timing, refunds, pending balances, and whether Offsite Ads attribution was applied at the right rate. We recalculate a full month from your own Monthly Statement and Orders files — free, by hand, line by line — and separate possible errors from correct-but-easy-to-miss charges.</p>
+    <a class="cta" href="https://settlescope.github.io/#apply">Apply for a free fee report</a>
+    <div class="cta-note">2-minute application · report in 3–5 business days · your files are deleted within 7 days of delivery</div>
+  </section>
+
+  <section>
+    <h2>Etsy fees, explained</h2>
+    <details><summary>How much does Etsy take from a sale in total?</summary><p>For a US seller with no Offsite Ads, roughly 9.5% plus $0.45 per order: a 6.5% transaction fee, 3% + $0.25 payment processing, and a $0.20 listing fee. With mandatory Offsite Ads at 12%, the all-in rate on an attributed order is usually 21–23%. Try it above — the effective rate is the number to price against, not the 6.5% headline.</p></details>
+    <details><summary>Does Etsy charge the 6.5% transaction fee on shipping?</summary><p>Yes. The 6.5% transaction fee applies to the item price plus the shipping you charge the buyer plus gift wrap. Payment processing goes further and applies to the full amount the buyer paid, including sales tax Etsy collected. "Free shipping" doesn't avoid the fee either — it just moves the amount into the item price, where it's charged the same way.</p></details>
+    <details><summary>How does the Offsite Ads fee work?</summary><p>If a buyer clicks an Etsy ad for your listing and buys within 30 days, Etsy charges 15% of the order total (item + shipping + gift wrap), or 12% if your shop has made $10,000 or more in a 365-day period — at that point participation is mandatory for the life of the shop. The fee is capped at $100 per order, which matters on high-value items.</p></details>
+    <details><summary>Why is my Etsy payout lower than this calculator says?</summary><p>Common reasons: VAT or GST charged on Etsy's own fees in your country, a 2.5% currency conversion fee when your listing currency differs from your bank account currency, Etsy Ads or shipping label costs, refunds, and pending balances that haven't been released yet. A one-order estimate can't see those; a statement-level recalculation can.</p></details>
+    <details><summary>What is the regulatory operating fee on Etsy?</summary><p>Sellers in nine countries (including the UK, Canada, France, Spain and Italy) pay an extra percentage on item price + shipping + gift wrap. Rates range from 0.05% in India to 1.97% in Hungary; the UK rate is 0.48% and Canada's is 0.50%. It's small per order and easy to miss entirely until you add up a month of it.</p></details>
+  </section>
+
+  <section>
+    <div class="honest"><strong>Estimate, not a quote.</strong> Rates checked against Etsy's published fee pages on December 15, 2026. Amounts are shown in the currency you enter; fixed processing fees are charged in your bank account currency, and the Offsite Ads cap is $100 USD, so converted figures will differ slightly. VAT/GST on Etsy's fees, Etsy Ads, shipping labels, Etsy Plus, refunds and deposit fees are not included. SettleScope is independent and not affiliated with Etsy, Inc.</div>
+  </section>
+
+  <footer>SettleScope · Independent fee reports for marketplace sellers · <a href="https://settlescope.github.io/" style="color:var(--accent)">Free monthly fee report</a><br>Not affiliated with Etsy, Inc.</footer>
+</div>
+
+<script>
+// Rates per Etsy's published fee pages, checked 2026-12-15 (see validation kit).
+// processing: [percent, fixedFee] by bank account country; regulatory: percent or 0.
+var COUNTRIES = {
+  US:     { processing: [0.03, 0.25], regulatory: 0 },
+  GB:     { processing: [0.04, 0.20], regulatory: 0.0048 },
+  CA_DOM: { processing: [0.03, 0.25], regulatory: 0.005 },
+  CA_INT: { processing: [0.04, 0.25], regulatory: 0.005 },
+  AU_DOM: { processing: [0.03, 0.25], regulatory: 0 },
+  AU_INT: { processing: [0.04, 0.25], regulatory: 0 },
+  DE:     { processing: [0.04, 0.30], regulatory: 0 },
+  FR:     { processing: [0.04, 0.30], regulatory: 0.0114 },
+  ES:     { processing: [0.04, 0.30], regulatory: 0.0088 },
+  IT:     { processing: [0.04, 0.30], regulatory: 0.008 },
+  HU:     { processing: [0.04, 0.30], regulatory: 0.0197 },
+  JP:     { processing: [0.06, 0.30], regulatory: 0 },
+  KR:     { processing: [0.065, 0.30], regulatory: 0 },
+  IN:     { processing: [0.05, 25], regulatory: 0.0005 },
+  HK:     { processing: [0.044, 2], regulatory: 0 },
+  TR:     { processing: [0.065, 14], regulatory: 0.0167 }
+};
+
+function calculateFees(input) {
+  var base = input.price * input.qty + input.shipping + input.giftwrap; // item + shipping + gift wrap
+  var country = COUNTRIES[input.country];
+  var lines = [];
+
+  var transaction = 0.065 * base;
+  lines.push({ label: 'Transaction fee (6.5% incl. shipping)', amount: transaction });
+
+  var processing = country.processing[0] * (base + input.tax) + country.processing[1];
+  lines.push({ label: 'Payment processing (' + (country.processing[0] * 100).toFixed(1).replace(/\.0$/, '') + '% + ' + country.processing[1].toFixed(2) + (input.tax > 0 ? ', incl. sales tax' : '') + ')', amount: processing });
+
+  var offsite = 0, offsiteCapped = false;
+  if (input.offsiteRate > 0) {
+    offsite = input.offsiteRate * base;
+    if (offsite > 100) { offsite = 100; offsiteCapped = true; }
+    lines.push({ label: 'Offsite Ads (' + Math.round(input.offsiteRate * 100) + '%' + (offsiteCapped ? ', $100 cap applied' : '') + ')', amount: offsite });
+  }
+
+  var regulatory = 0;
+  if (country.regulatory > 0) {
+    regulatory = country.regulatory * base;
+    lines.push({ label: 'Regulatory operating fee (' + (country.regulatory * 100).toFixed(2) + '%)', amount: regulatory });
+  }
+
+  var conversion = 0;
+  if (input.conversion) {
+    conversion = 0.025 * base;
+    lines.push({ label: 'Currency conversion (2.5%)', amount: conversion });
+  }
+
+  var listing = 0.20 * input.qty;
+  lines.push({ label: 'Listing fee ($0.20 × ' + input.qty + ')', amount: listing });
+
+  var totalFees = transaction + processing + offsite + regulatory + conversion + listing;
+  return {
+    base: base,
+    lines: lines,
+    totalFees: totalFees,
+    payout: base - totalFees,
+    effectiveRate: base > 0 ? totalFees / base : 0,
+    offsiteCapped: offsiteCapped
+  };
+}
+
+function money(n) {
+  return (n < 0 ? '-$' : '$') + Math.abs(n).toFixed(2);
+}
+
+function readInput() {
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  var qty = parseInt(document.getElementById('qty').value, 10);
+  return {
+    price: num('price'),
+    qty: isNaN(qty) || qty < 1 ? 1 : qty,
+    shipping: num('shipping'),
+    giftwrap: num('giftwrap'),
+    tax: num('tax'),
+    country: document.getElementById('country').value,
+    offsiteRate: parseFloat(document.getElementById('offsite').value),
+    conversion: document.getElementById('conversion').checked
+  };
+}
+
+function render() {
+  var r = calculateFees(readInput());
+  document.getElementById('payout').textContent = money(r.payout);
+  document.getElementById('rate').textContent =
+    'Order total ' + money(r.base) + ' · effective fee rate ' + (r.effectiveRate * 100).toFixed(1) + '%';
+  var html = r.lines.map(function (l) {
+    return '<tr><td>' + l.label + '</td><td>-' + money(l.amount) + '</td></tr>';
+  }).join('');
+  html += '<tr class="total"><td>Total Etsy fees</td><td>-' + money(r.totalFees) + '</td></tr>';
+  document.getElementById('breakdown').innerHTML = html;
+  document.getElementById('result-note').textContent = r.offsiteCapped
+    ? 'The $100 Offsite Ads cap is doing real work on this order — without it the fee would be higher.'
+    : 'Before your product, packaging and postage costs. Sales tax Etsy collected is not counted as your revenue.';
+}
+
+document.getElementById('calc-form').addEventListener('input', render);
+document.getElementById('calc-form').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
